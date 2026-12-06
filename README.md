@@ -6,11 +6,22 @@ A dark Windows desktop app. Pick a style, add a theme if you like, and press **S
 
 > Sn1per is an independent tool. It isn't made, endorsed or supported by Roblox Corporation.
 
+## New in 2.0
+
+- **About 2× more free names a minute.** Sn1per now crosses off names that players already have, 100 at a time, before the one-by-one check. In a live side-by-side test (Cozy, 5–12 letters): **v2 found 143 free names a minute, v1 found 65.** Short 3–5 letter names on Fast: **86 a minute.**
+- **Speed switch:** Gentle, Normal or Fast, changeable while it runs.
+- **Never checks the same name twice**, even next time you open it.
+- **Free / min counter**, run timer, **rarity tiers** (Legendary, Great, Good, Okay) and a **ding** on Legendary finds.
+- **Export** any list to a text file or spreadsheet, plus shortcuts (F5 start/stop, Ctrl+F search, Ctrl+E export).
+
+Looking for 1.0? It's still on the [Releases](../../releases) page.
+
 ## Why Sn1per stands out
 
 | | Sn1per | Typical username sniper |
 |---|---|---|
 | **Accuracy** | Asks Roblox's own sign-up check for every name, then double-checks why taken names are unusable | Often guesses from profile pages or a single lookup, so "free" names turn out taken |
+| **Speed without getting blocked** | Screens 100 names per lookup, then checks the rest, staying inside Roblox's limits: about **140 free names a minute** | Either slow, or so fast Roblox blocks your whole connection |
 | **Terminated vs blocked** | Tells you if a name is locked by a **terminated account** or **blocked by Roblox** | Just says "taken" |
 | **Names worth having** | 9 styles with hand-picked words and shapes that fit them (SageOfDusk, BurritoEnjoyer, xShadow, MapleNook), themes, and *More like this* | Random letters or word + numbers |
 | **Short names** | 3–5 letter searches use number/underscore shapes that can still be free (Ko7ra, Zed_7) | Return nothing, or hammer Roblox with impossible names |
@@ -50,12 +61,12 @@ None of these name an actual virus family. The **one-file `Sn1per.exe`** gets mo
 
 ### What it was tested to do
 
-The released `Sn1per.exe` was run in an empty test folder on Windows 11 while every connection, file and start-up change was recorded:
+Each released `Sn1per.exe` (1.0 and 2.0) was run in an empty test folder on Windows 11 while every connection, file and start-up change was recorded:
 
 | Check | Result |
 |---|---|
 | Internet connections | Only **Roblox** (`users.roblox.com` and `auth.roblox.com`, Roblox's own network 128.116.0.0/17, registered to Roblox) |
-| Files created | Only its own 3 files, next to the app: `sn1per-free.txt`, `sn1per-settings.json`, `sn1per-learned.json` |
+| Files created | Only its own files, next to the app: `sn1per-free.txt`, `sn1per-settings.json`, `sn1per-learned.json`, and in 2.0 `sn1per-checked.txt` (names already checked) |
 | Start-up entries, scheduled tasks, registry Run keys | **None added** |
 | Files outside its folder | **None** |
 | Other programs started | **None**: only Sn1per.exe itself (PyInstaller always runs a small starter plus the app) |
@@ -69,13 +80,15 @@ And what the code never does:
 
 ### Check your download
 
-Make sure your file is exactly the one released here. In PowerShell, run `Get-FileHash Sn1per.zip` (or `Sn1per.exe`) and compare with these SHA-256 fingerprints. GitHub also shows them on the release page.
+Make sure your file is exactly the one released here. In PowerShell, run `Get-FileHash Sn1per.zip` (or `Sn1per.exe`) and compare with these SHA-256 fingerprints. GitHub also shows them on each release page.
 
-| File | SHA-256 |
-|---|---|
-| `Sn1per.zip` | `38C2803F34E51B3AABDF38051F2BAF48A131EF76B1902A9757D966871C242DAC` |
-| `Sn1per.exe` | `3DB61FBBEDE63A0B676CFE2448782D1CDA9F808F31692ADE83249CE29C289FF2` |
-| `Roblox.Name.Finder.zip` | `F13093FCBAD956390426BD49AC6E921209DBEDFB2D42F646CB3946EBF41524D8` |
+| Version | File | SHA-256 |
+|---|---|---|
+| **2.0** | `Sn1per.zip` | `77B6F13FE14E9AABA38D47E1856C10F4DF3BAD221C8F3D9BBE1E3208ABEF3A71` |
+| **2.0** | `Sn1per.exe` | `D2E5B2F7396ADF255FD88AC96F31A961DD8D36673A74F48DFFC629E3F600B910` |
+| 1.0 | `Sn1per.zip` | `38C2803F34E51B3AABDF38051F2BAF48A131EF76B1902A9757D966871C242DAC` |
+| 1.0 | `Sn1per.exe` | `3DB61FBBEDE63A0B676CFE2448782D1CDA9F808F31692ADE83249CE29C289FF2` |
+| both | `Roblox.Name.Finder.zip` | `F13093FCBAD956390426BD49AC6E921209DBEDFB2D42F646CB3946EBF41524D8` |
 
 If the fingerprint doesn't match, don't run it: it isn't the official file. **Only download Sn1per from this page.**
 
