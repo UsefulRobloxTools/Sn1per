@@ -127,3 +127,5 @@ Still unsure? Use `Sn1per.zip`, or ask your antivirus to rescan it. Most engines
 ## License
 
 **All rights reserved.** You may download and use Sn1per for personal use. The source code is not public, and copying, redistributing, modifying or reverse engineering the app is not allowed. See [LICENSE](LICENSE).
+
+Copyright (c) 2026 the Sn1per author.
