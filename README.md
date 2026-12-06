@@ -30,7 +30,56 @@ Nothing to install and no account needed. Windows 10 or 11.
 
 The first time, Windows may say *"Windows protected your PC"* because the app isn't code-signed. Click **More info → Run anyway**.
 
-> **Antivirus warnings:** the app is packed with PyInstaller, which bundles Python and the app into one program. Some malware is packed the same way, so a few antivirus engines flag *every* PyInstaller app on sight, with names like "Suspicious PE", "malicious_confidence_60%" or "Static AI". These are guesses about how the file is packed, not detections of harmful code. The zipped folder version gets fewer of them. Sn1per only asks Roblox whether usernames are free and saves text files next to itself.
+> **Antivirus warning?** It's a false alarm. See [Is it safe?](#is-it-safe) below.
+
+## Is it safe?
+
+**Yes.** A few antivirus engines flag Sn1per because of *how it's packaged*, not because of anything it does. Here is why, and how it was checked.
+
+### Why some antivirus programs flag it
+
+Sn1per is written in Python and packed into a Windows program with **PyInstaller**, a popular free tool that puts Python and the app into one `.exe`. Some malware authors use PyInstaller too, so a few engines flag **every** PyInstaller program on sight. You can tell because the names are guesses, not real virus names:
+
+| What you might see | What it really means |
+|---|---|
+| `Suspicious PE`, `Static AI`, `ML.Attribute.HighConfidence`, `malicious_confidence_60%` | A machine-learning guess based on the file's shape (packed, unsigned) |
+| `PyInstaller` rule | "This was made with PyInstaller", which is true and harmless |
+| "Windows protected your PC" (SmartScreen) | The app isn't code-signed yet and is new, so Windows hasn't seen many downloads of it |
+
+None of these name an actual virus family. The **one-file `Sn1per.exe`** gets more of them because it unpacks itself to a temporary folder when it starts, which malware also does. The **`Sn1per.zip`** folder version doesn't, so it gets fewer flags.
+
+### What it was tested to do
+
+The released `Sn1per.exe` was run in an empty test folder on Windows 11 while every connection, file and start-up change was recorded:
+
+| Check | Result |
+|---|---|
+| Internet connections | Only **Roblox** (`users.roblox.com` and `auth.roblox.com`, Roblox's own network 128.116.0.0/17, registered to Roblox) |
+| Files created | Only its own 3 files, next to the app: `sn1per-free.txt`, `sn1per-settings.json`, `sn1per-learned.json` |
+| Start-up entries, scheduled tasks, registry Run keys | **None added** |
+| Files outside its folder | **None** |
+| Other programs started | **None**: only Sn1per.exe itself (PyInstaller always runs a small starter plus the app) |
+| Left running after closing | **No** |
+
+And what the code never does:
+
+- **Never asks for or reads** your Roblox password, `.ROBLOSECURITY` cookie, tokens, browser data or saved logins.
+- **Never sends anything** except the usernames it's checking, to Roblox's public sign-up check (the same one roblox.com's sign-up page uses).
+- **No admin rights** needed, no installer, no background service, no auto-start, no updates downloaded.
+
+### Check your download
+
+Make sure your file is exactly the one released here. In PowerShell, run `Get-FileHash Sn1per.zip` (or `Sn1per.exe`) and compare with these SHA-256 fingerprints. GitHub also shows them on the release page.
+
+| File | SHA-256 |
+|---|---|
+| `Sn1per.zip` | `38C2803F34E51B3AABDF38051F2BAF48A131EF76B1902A9757D966871C242DAC` |
+| `Sn1per.exe` | `3DB61FBBEDE63A0B676CFE2448782D1CDA9F808F31692ADE83249CE29C289FF2` |
+| `Roblox.Name.Finder.zip` | `F13093FCBAD956390426BD49AC6E921209DBEDFB2D42F646CB3946EBF41524D8` |
+
+If the fingerprint doesn't match, don't run it: it isn't the official file. **Only download Sn1per from this page.**
+
+Still unsure? Use `Sn1per.zip`, or ask your antivirus to rescan it. Most engines clear PyInstaller apps once enough people have used them.
 
 ## What it does
 
